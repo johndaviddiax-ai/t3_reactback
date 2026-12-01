@@ -21,9 +21,9 @@ app.use(express.json())
 // ---------- VALIDACIONES (devuelven el mensaje de error, o '' si está bien) ----------
 const validarNombre = (n = '') => {
   n = String(n).trim()
-  if (n.length < 3) return 'El nombre debe tener al menos 3 caracteres'
+  if (n.length < 3) return 'El nombre debe tener al menos 3 caracteres.'
   if (n.length > 80) return 'El nombre es demasiado largo'
-  if (!/^[\p{L}\s'.-]+$/u.test(n)) return 'El nombre solo puede tener letras y espacios'
+  if (!/^[\p{L}\s'.-]+$/u.test(n)) return 'El nombre solo puede tener letras y espacios.'
   return ''
 }
 
@@ -43,7 +43,7 @@ const validarPassword = (p = '') => {
 }
 
 // ---------- RUTAS ----------
-app.get('/', (req, res) => res.send('API funcionando'))
+app.get('/', (req, res) => res.send('API funcionando correctamente'))
 
 // Registro: siempre entra como cliente (no tiene asignación de admin)
 app.post('/api/register', async (req, res) => {
