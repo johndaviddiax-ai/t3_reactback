@@ -5,7 +5,17 @@ const { Pool } = require('pg')
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL })
 const app = express()
-app.use(cors({ origin: process.env.FRONTEND_URL }))
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      const ok =
+        !origin ||
+        origin === process.env.FRONTEND_URL ||
+        /^https:\/\/t3react-[a-z0-9-]+\.vercel\.app$/.test(origin)
+      callback(null, ok)
+    },
+  })
+)
 app.use(express.json())
 
 // ---------- VALIDACIONES (devuelven el mensaje de error, o '' si está bien) ----------
